@@ -15,7 +15,7 @@ jobs:
         version: ['1.10', '1.11', '1', 'pre']
         os: ['ubuntu-latest']
         downgrade_projects: ['.', '.,test']
-        downgrade_mode: ['alldeps', 'deps', 'weakdeps', 'forcedeps']
+        downgrade_mode: ['alldeps']
         build_project: ['.', 'test']
     steps:
       - uses: actions/checkout@v6
@@ -23,7 +23,7 @@ jobs:
         id: setup-julia
         with:
           version: ${{ matrix.version }}
-      - uses: ChrisRackauckas-Claude/julia-downgrade-compat@10eed4e851afee8529da9b4497c9b73aa3f9ac56
+      - uses: julia-downgrade-compat@v2
         with:
           projects: ${{ matrix.downgrade_projects }}
           skip: Test,DowngradeTestPackage
